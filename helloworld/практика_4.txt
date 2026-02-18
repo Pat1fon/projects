@@ -1,0 +1,288 @@
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+//4.1
+int main2() {
+    setlocale(LC_ALL, "rus");
+    bool b1 = 0;
+    double a, b, ab, h, r, s1, s2, s3;
+    cout<<"Введите ширину и высоту прямоугольника"<<endl;
+    while (b1 != 1) {
+        if (!(cin>>a>>b)) {
+            cin.clear();
+            cin.ignore();
+            cout<<"Введите ширину и высоту прямоугольника"<<endl;
+        } else {
+            b1 = 1;
+        }
+    }
+    cout<<"Введите основание и высоту треугольника"<<endl;
+    b1 = 0;
+    while (b1 != 1) {
+        if (!(cin>>ab>>h)) {
+            cin.clear();
+            cin.ignore();
+            cout<<"Введите основание и высоту треугольника"<<endl;
+        } else {
+            b1 = 1;
+        }
+    }
+    cout<<"Введите радиус круга"<<endl;
+    b1 = 0;
+    while (b1 != 1) {
+        if (!(cin>>r)){
+            cin.clear();
+            cin.ignore();
+            cout<<"Введите радиус треугольника"<<endl;
+        } else {
+            b1 = 1;
+        }
+    }
+    s1 = a * b;
+    s2 = ab * h / 2;
+    s3 = M_PI * r * r;
+    cout<<"Площадь прямоугольника = "<<s1<<endl;
+    cout<<"Площадь треугольника = "<<s2<<endl;
+    cout<<"Площадь круга = "<<s3<<endl;
+
+    return 0;
+}
+//4.2
+int main() {
+    setlocale(LC_ALL, "rus");
+
+    int rows = 13;
+    int cols = 38;
+
+    int canton_height = 7;
+    int canton_width = 12;
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            
+            if (i < canton_height && j < canton_width) {
+            
+                if ((i % 2 == 0 && j % 2 == 0) || (i % 2 != 0 && j % 2 != 0)) {
+                    cout << "*";
+                } else {
+                    cout << " ";
+                }
+            } 
+            
+            else {
+            
+                if (i % 2 == 0) {
+                    cout << "#"; 
+                } 
+                
+                else {
+                    cout << " ";
+                }
+            }
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+
+int main1() {
+    setlocale(LC_ALL, "rus");
+
+    return 0;
+}
+//4.3
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    const int width = 80;
+    const int height = 21;
+
+    const double min_x = 0;
+    const double max_x = 2 * M_PI;
+
+    const double scale_x = width / (max_x - min_x);
+    const double scale_y = (height - 1) / 2.0;
+
+    vector<vector<char>> graph(height, vector<char>(width, ' '));
+
+    
+    for (int j = 0; j < width; ++j) {
+        graph[height / 2][j] = '-'; 
+    for (int i = 0; i < height; ++i) {
+        graph[i][0] = '|'; 
+    }
+    graph[height / 2][0] = '+'; 
+    for (int j = 0; j < width; ++j) {
+        double x = min_x + (static_cast<double>(j) / width) * (max_x - min_x);
+        double y = sin(x);
+
+        int i = static_cast<int>(round((1 - y) * scale_y));
+
+        if (i >= 0 && i < height) {
+            if (fabs(y - 1.0) < 0.0005) { 
+                graph[i][j] = 'o';
+            } else {
+                graph[i][j] = 'o'; 
+            }
+        }
+    }
+
+    for (int i = 0; i < height; ++i) {
+        for (int j = 0; j < width; ++j) {
+            cout << graph[i][j];
+        }
+        cout << endl;
+    }
+
+    cout << "\nГрафик y = sin(x), x от 0 до 2*pi\n";
+
+    return 0;
+}}
+
+//4.4
+#include <iostream>
+#include <vector>
+using namespace std;
+vector<int> generate_prn(long long m, long long c, int start_s, int count) {
+    vector<int> numbers;
+    long long current_s = start_s;
+    for (int i = 0; i < count; ++i) {
+        current_s = (m * current_s + i) % c;
+        numbers.push_back(current_s);
+    }
+    return numbers;
+}
+
+
+int main() {
+    setlocale(LC_ALL, "rus");
+    long long m1 = 37;
+    long long c1 = 64;
+    int s0 = 0;
+    int num_count = 13; 
+
+    vector<int> numbers1 = generate_prn(m1, c1, s0, num_count);
+
+    cout << "Результаты для Варианта I (m=37, c=64):" << endl;
+    for (size_t k = 3; k < numbers1.size(); ++k) {
+        cout << "s_" << k - 2 << " = " << numbers1[k] << endl;
+    }
+
+    long long m2 = 25173;
+    long long c2 = 65537;
+    s0 = 0; 
+    num_count = 13;
+
+    vector<int> numbers2 = generate_prn(m2, c2, s0, num_count);
+
+    cout << "\nРезультаты для Варианта II (m=25173, c=65537):" << endl;
+    for (size_t k = 3; k < numbers2.size(); ++k) {
+        cout << "s_" << k - 2 << " = " << numbers2[k] << endl;
+}
+
+    return 0;
+}
+//4.6
+#include <iostream>
+#include <vector>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    vector<vector<int>> A = {
+        {5, 2, 0, 10},
+        {3, 5, 2, 5},
+        {20, 0, 0, 0}
+    };
+
+    vector<vector<double>> B = {
+        {1.20, 0.50},
+        {2.80, 0.40},
+        {5.00, 1.00},
+        {2.00, 1.50}
+    };
+
+    int rowsA = A.size();
+    int colsA = A[0].size();
+    int rowsB = B.size();
+    int colsB = B[0].size();
+
+    if (colsA != rowsB) {
+        cerr << "Невозможно умножить матрицы. Количество столбцов A должно быть равно количеству строк B." << endl;
+        return 1;
+    }
+
+    vector<vector<double>> C(rowsA, vector<double>(colsB, 0.0));
+
+    for (int i = 0; i < rowsA; ++i) {
+        for (int j = 0; j < colsB; ++j) {
+            for (int k = 0; k < colsA; ++k) {
+                C[i][j] += static_cast<double>(A[i][k]) * B[k][j];
+            }
+        }
+    }
+
+    cout << "Матрица C (результат A * B):" << endl;
+    cout << "------------------------------------------" << endl;
+    cout << "Продавец | Выручка | Комиссионные" << endl;
+    cout << "------------------------------------------" << endl;
+    for (int i = 0; i < rowsA; ++i) {
+        cout << fixed << setprecision(2);
+        cout << i + 1 << "        | " << C[i][0] << "  | " << C[i][1] << endl;
+    }
+    cout << "------------------------------------------" << endl;
+    cout << endl;
+
+    double maxRevenue = C[0][0];
+    int sellerMaxRevenue = 1;
+    double minRevenue = C[0][0];
+    int sellerMinRevenue = 1;
+
+    double maxCommission = C[0][1];
+    int sellerMaxCommission = 1;
+    double minCommission = C[0][1];
+    int sellerMinCommission = 1;
+
+    double totalRevenue = 0.0;
+    double totalCommission = 0.0;
+    
+    
+    for (int i = 0; i < rowsA; ++i) {
+        if (C[i][0] > maxRevenue) {
+            maxRevenue = C[i][0];
+            sellerMaxRevenue = i + 1;
+        }
+        if (C[i][0] < minRevenue) {
+            minRevenue = C[i][0];
+            sellerMinRevenue = i + 1;
+        }
+        if (C[i][1] > maxCommission) {
+            maxCommission = C[i][1];
+            sellerMaxCommission = i + 1;
+        }
+        if (C[i][1] < minCommission) {
+            minCommission = C[i][1];
+            sellerMinCommission = i + 1;
+        }
+
+        totalRevenue += C[i][0];
+        totalCommission += C[i][1];
+    }
+
+    cout << fixed << setprecision(2);
+    cout << "1) Больше всего денег выручил продавец " << sellerMaxRevenue << " (" << maxRevenue << "), меньше всего - продавец " << sellerMinRevenue << " (" << minRevenue << ")." << endl;
+    cout << "2) Наибольшие комиссионные получил продавец " << sellerMaxCommission << " (" << maxCommission << "), наименьшие - продавец " << sellerMinCommission << " (" << minCommission << ")." << endl;
+    cout << "3) Общая сумма денег, вырученных за проданные товары: " << totalRevenue << "." << endl;
+    cout << "4) Всего комиссионных получили продавцы: " << totalCommission << "." << endl;
+    cout << "5) Общая сумма денег, прошедших через руки продавцов (выручка + комиссионные): " << totalRevenue + totalCommission << "." << endl;
+
+    return 0;
+}
